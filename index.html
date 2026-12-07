@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CHRONO X | Digital Clock</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+
+    <main class="clock-container">
+
+        <!-- Header -->
+        <header class="clock-header">
+
+            <div class="brand">
+                <h1>CHRONOVA</h1>
+                <p>A new era of time</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <!-- CHRONO X Navigation -->
+
+
+            <nav class="navigation" aria-label="Clock features">
+
+                <button class="nav-btn active" data-view="clock" aria-pressed="true">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+
+                    CLOCK
+                </button>
+
+                <button class="nav-btn" data-view="alarm" aria-pressed="false">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="13" r="8" />
+                        <path d="M12 9v4l3 2M4 3L2 6
+                     M20 3l2 3M6 20l-2 2M18 20l2 2" />
+                    </svg>
+
+                    ALARM
+                </button>
+
+                <button class="nav-btn" data-view="stopwatch" aria-pressed="false">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="14" r="8" />
+                        <path d="M9 2h6M12 2v4
+                     M12 10v4M18 8l2-2" />
+                    </svg>
+
+                    STOPWATCH
+                </button>
+
+                <button class="nav-btn" data-view="timer" aria-pressed="false">
+
+                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 3h12M6 21h12
+                     M7 3v3l5 6-5 6v3
+                     M17 3v3l-5 6 5 6v3" />
+                    </svg>
+
+                    TIMER
+                </button>
+
+            </nav>
+
+
+            <p id="globalTimeAlert" role="status"></p>
+
+
+        </header>
+
+        <!-- Main Clock Section -->
+        <section class="clock-section">
+
+            <!-- Timezone -->
+            <div class="info-panel">
+                <p>TIMEZONE</p>
+                <h3 id="timezone">IST</h3>
+            </div>
+
+            <!-- Digital Clock -->
+            <div class="clock-circle">
+
+                <!-- Circular Progress Ring -->
+                <svg class="progress-ring" viewBox="0 0 300 300">
+
+                    <circle class="ring-background" cx="150" cy="150" r="140">
+                    </circle>
+
+                    <circle class="ring-progress" id="progressRing" cx="150" cy="150" r="140">
+                    </circle>
+
+                </svg>
+
+                <!-- Clock Numbers -->
+                <div class="clock-content">
+
+                    <div class="time">
+                        <span id="hours">04</span>
+                        <span class="colon">:</span>
+                        <span id="minutes">50</span>
+                    </div>
+
+                    <div class="seconds-container">
+                        <span id="seconds">36</span>
+                        <span id="period">PM</span>
+                    </div>
+
+                    <p class="seconds-label">SECONDS</p>
+
+                </div>
+
+            </div>
+
+            <!-- Time Format -->
+            <div class="info-panel">
+                <p>FORMAT</p>
+                <h3 id="formatDisplay">12H</h3>
+            </div>
+
+        </section>
+
+        <!-- Date Section -->
+        <div class="date-section">
+
+            <p id="day">MONDAY</p>
+
+            <h2 id="date">07 DECEMBER 2026</h2>
+
+            <p id="greeting">Good Afternoon</p>
+
+        </div>
+
+        <!-- Clock Controls -->
+        <div class="controls">
+
+            <button id="format12" class="active">12H</button>
+
+            <button id="format24">24H</button>
+
+            <button id="themeBtn">THEME</button>
+
+            <button id="fullscreenBtn">FULLSCREEN</button>
+
+        </div>
+
+        <!-- Alarm Clock Section -->
+
+        <section class="alarm-panel">
+
+            <div class="panel-heading">
+                <h2>ALARM CLOCK</h2>
+                <p>SCHEDULE YOUR TIME</p>
+            </div>
+
+            <div class="alarm-input">
+
+                <label for="alarmTime">
+                    SELECT ALARM TIME
+                </label>
+
+                <input type="time" id="alarmTime">
+
+            </div>
+
+            <div class="alarm-controls">
+
+                <button id="setAlarmBtn">
+                    SET ALARM
+                </button>
+
+                <button id="cancelAlarmBtn">
+                    CANCEL
+                </button>
+
+            </div>
+
+            <p id="alarmStatus" role="status">
+                NO ACTIVE ALARM
+            </p>
+
+        </section>
+
+        <!-- Stopwatch Section -->
+
+        <section class="stopwatch-panel">
+
+            <div class="panel-heading">
+                <h2>STOPWATCH</h2>
+                <p>PRECISION TIMING SYSTEM</p>
+            </div>
+
+            <!-- Stopwatch Display -->
+
+            <div class="stopwatch-display">
+
+                <span id="stopwatchTime">00:00:00</span>
+
+                <span id="stopwatchMs">.00</span>
+
+            </div>
+
+            <!-- Stopwatch Controls -->
+
+            <div class="stopwatch-controls">
+
+                <button id="startStopwatch">START</button>
+
+                <button id="pauseStopwatch">PAUSE</button>
+
+                <button id="lapStopwatch">LAP</button>
+
+                <button id="resetStopwatch">RESET</button>
+
+            </div>
+
+            <p id="stopwatchStatus">READY TO START</p>
+
+            <!-- Lap Records -->
+
+            <div class="lap-section">
+
+                <div class="lap-heading">
+
+                    <h3>LAP RECORDS</h3>
+
+                    <span id="lapCount">0 RECORDS</span>
+
+                </div>
+
+                <div id="lapList">
+
+                    <p class="empty-laps">
+                        NO LAP RECORDS
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Countdown Timer Section -->
+
+        <section class="timer-panel">
+
+            <div class="panel-heading">
+                <h2>COUNTDOWN TIMER</h2>
+                <p>EVERY SECOND MATTERS</p>
+            </div>
+
+            <!-- Circular Timer -->
+
+            <div class="timer-circle">
+
+                <svg class="timer-ring" viewBox="0 0 300 300">
+
+                    <circle class="timer-ring-background" cx="150" cy="150" r="140">
+                    </circle>
+
+                    <circle class="timer-ring-progress" id="timerProgressRing" cx="150" cy="150" r="140">
+                    </circle>
+
+                </svg>
+
+                <div class="timer-content">
+
+                    <h2 id="timerDisplay">00:05:00</h2>
+
+                    <p>TIME REMAINING</p>
+
+                    <span id="timerPercentage">100%</span>
+
+                </div>
+
+            </div>
+
+            <!-- Custom Timer Inputs -->
+
+            <div class="timer-inputs">
+
+                <div class="timer-input-group">
+                    <label for="timerHours">HOURS</label>
+                    <input type="number" id="timerHours" min="0" max="99" value="0">
+                </div>
+
+                <div class="timer-input-group">
+                    <label for="timerMinutes">MINUTES</label>
+                    <input type="number" id="timerMinutes" min="0" max="59" value="5">
+                </div>
+
+                <div class="timer-input-group">
+                    <label for="timerSeconds">SECONDS</label>
+                    <input type="number" id="timerSeconds" min="0" max="59" value="0">
+                </div>
+
+            </div>
+
+            <!-- Quick Presets -->
+
+            <p class="preset-label">QUICK TIME PRESETS</p>
+
+            <div class="timer-presets">
+
+                <button data-minutes="1">1 MIN</button>
+
+                <button data-minutes="5">5 MIN</button>
+
+                <button data-minutes="15">15 MIN</button>
+
+                <button data-minutes="25">25 MIN</button>
+
+            </div>
+
+            <!-- Timer Controls -->
+
+            <div class="timer-controls">
+
+                <button id="startTimer">START</button>
+
+                <button id="pauseTimer">PAUSE</button>
+
+                <button id="resetTimer">RESET</button>
+
+            </div>
+
+            <p id="timerStatus" role="status">
+                READY TO START
+            </p>
+
+        </section>
+
+
+
+        <!-- Footer -->
+        <footer class="clock-footer">
+
+            <p>PRECISION. PERFORMANCE. TIME.</p>
+
+            <p>CHRONO X | V1.0</p>
+
+        </footer>
+
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
